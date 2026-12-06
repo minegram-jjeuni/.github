@@ -1,10 +1,12 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/minegram-jjeuni/.github/main/brand/banner-org.png" alt="Minegram" width="100%" />
+<a href="https://minegram.store"><img src="https://raw.githubusercontent.com/minegram-jjeuni/.github/main/brand/banner-org-animated.svg" alt="Minegram" width="100%" /></a>
 
 <br />
 
 **마인크래프트 유저가 모여 글을 쓰고, 캐릭터를 꾸미고, 친구와 대화하는 커뮤니티 플랫폼**
+
+<a href="https://minegram.store"><img src="https://img.shields.io/badge/%F0%9F%8C%90_%EC%84%9C%EB%B9%84%EC%8A%A4_%EB%B0%94%EB%A1%9C%EA%B0%80%EA%B8%B0-minegram.store-4CAE3B?style=for-the-badge" alt="minegram.store" /></a>
 
 <br />
 

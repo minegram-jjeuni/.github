@@ -5,6 +5,7 @@
 | `minegram-logo.svg/.png` | 투명 배경 로고 (512×512) |
 | `minegram-avatar.svg/.png` | 조직·SNS 프로필용 배경 포함 로고 |
 | `banner-org.*` | 조직 프로필 배너 (1280×400) |
+| `banner-org-animated.svg` | 움직이는 조직 배너 (SVG SMIL 애니메이션) |
 | `banner-frontend.*` / `banner-backend.*` | 각 저장소 README 배너 |
 | `social-frontend.*` / `social-backend.*` | 저장소 Social preview (1280×640) |
 

@@ -272,7 +272,92 @@ def banner(W, H, subtitle=None, tagline=None, social=False):
         parts.append(f'<text x="{tx + 2}" y="{ny + 40:.1f}" font-family="{KFONT}" font-weight="700" font-size="28" fill="#D7EFCB">{tagline}</text>')
     return svg(W, H, "".join(parts))
 
+def banner_animated(W=1280, H=400, tagline="", url=""):
+    """Org banner with SMIL motion: twinkling stars, drifting clouds, floating block,
+    waving wordmark, shooting stars and a blinking link chip. Renders statically where SMIL is off."""
+    r = random.Random(3)
+    ease = 'calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"'
+    parts = [sky(W, H)]
+    parts.append(
+        '<defs><linearGradient id="trail" x1="0" y1="0" x2="1" y2="0">'
+        '<stop offset="0" stop-color="#FFF6D8" stop-opacity="0"/><stop offset="1" stop-color="#FFF6D8" stop-opacity=".9"/>'
+        '</linearGradient></defs>'
+    )
+    # twinkling stars
+    for _ in range(int(W / 20)):
+        x, y = r.uniform(0, W), r.uniform(0, H * 0.72)
+        s = r.choice([3, 3, 4, 6])
+        o = r.choice([0.35, 0.55, 0.85])
+        dur, beg = r.uniform(2.2, 5.5), r.uniform(0, 4)
+        parts.append(
+            f'<rect x="{x:.0f}" y="{y:.0f}" width="{s}" height="{s}" fill="#FFF6D8" opacity="{o}">'
+            f'<animate attributeName="opacity" values="{o};{o*0.15:.2f};{o}" dur="{dur:.1f}s" begin="{beg:.1f}s" repeatCount="indefinite"/></rect>'
+        )
+    # drifting clouds (two copies for a seamless loop)
+    cl = clouds(W, seed=9, y_max=130)
+    parts.append(
+        f'<g>{cl}<g transform="translate({-W},0)">{cl}</g>'
+        f'<animateTransform attributeName="transform" type="translate" from="0 0" to="{W} 0" dur="90s" repeatCount="indefinite"/></g>'
+    )
+    # shooting stars
+    for (x0, y0, beg) in [(520, 20, 1.5), (880, 50, 6.0)]:
+        x1, y1 = x0 + 300, y0 + 120
+        parts.append(
+            f'<g opacity="0" transform="translate({x0},{y0})">'
+            f'<line x1="-70" y1="-28" x2="0" y2="0" stroke="url(#trail)" stroke-width="3" stroke-linecap="round"/>'
+            f'<rect x="-2.5" y="-2.5" width="5" height="5" fill="#FFFFFF"/>'
+            f'<animateTransform attributeName="transform" type="translate" values="{x0} {y0};{x0} {y0};{x1} {y1};{x1} {y1}" keyTimes="0;0.6;0.7;1" dur="9s" begin="{beg}s" repeatCount="indefinite"/>'
+            f'<animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.6;0.63;0.7;1" dur="9s" begin="{beg}s" repeatCount="indefinite"/>'
+            f'</g>'
+        )
+    gy = H - 60
+    parts.append(ground(W, H, gy, 10))
+    # floating block with breathing shadow
+    bw = 108
+    body, _ = block(250, gy - bw * 1.12 - 4, bw)
+    cut = body.index("/>") + 2
+    shadow, cube = body[:cut], body[cut:]
+    rx = bw * 1.05
+    shadow = shadow.replace(
+        "/>",
+        f'><animate attributeName="rx" values="{rx:.1f};{rx*0.86:.1f};{rx:.1f}" dur="3.2s" repeatCount="indefinite" {ease}/>'
+        f'<animate attributeName="opacity" values=".18;.10;.18" dur="3.2s" repeatCount="indefinite" {ease}/></ellipse>',
+        1,
+    )
+    parts.append(shadow)
+    parts.append(
+        f'<g>{cube}<animateTransform attributeName="transform" type="translate" values="0 0;0 -9;0 0" dur="3.2s" repeatCount="indefinite" {ease}/></g>'
+    )
+    # waving wordmark, one group per letter
+    u, tx = 15, 450
+    ty = (gy - (7 * u + 52 + 50)) / 2 - 2
+    cx = tx
+    for i, ch in enumerate("MINEGRAM"):
+        letter = pixel_text(ch, cx, ty, u, "#FFF6DE", shadow=C["outline"], depth=2, hi="#FFFFFF")
+        parts.append(
+            f'<g>{letter}<animateTransform attributeName="transform" type="translate" '
+            f'values="0 0;0 -10;0 0;0 0" keyTimes="0;0.05;0.11;1" dur="5s" begin="{0.6 + i*0.09:.2f}s" repeatCount="indefinite"/></g>'
+        )
+        cx += (len(FONT[ch][0]) + 1) * u
+    ny = ty + 7 * u + 26
+    if tagline:
+        parts.append(f'<text x="{tx + 2}" y="{ny + 30:.1f}" font-family="{KFONT}" font-weight="700" font-size="28" fill="#D7EFCB">{tagline}</text>')
+        ny += 50
+    if url:
+        cw = 26 + len(url) * 12.5
+        parts.append(
+            f'<g transform="translate({tx + 2},{ny:.1f})">'
+            f'<rect width="{cw:.0f}" height="36" fill="{C["grass_r"]}"/>'
+            f'<rect width="{cw:.0f}" height="4" fill="{C["grass_top"]}"/>'
+            f'<rect y="32" width="{cw:.0f}" height="4" fill="{C["grass_r_lo"]}"/>'
+            f'<path d="M12 11 L21 18 L12 25 Z" fill="#FFF6DE"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1.1s" repeatCount="indefinite"/></path>'
+            f'<text x="30" y="25" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="700" font-size="19" fill="#FFFFFF">{url}</text>'
+            f'</g>'
+        )
+    return svg(W, H, "".join(parts))
+
 files = {
+    "banner-org-animated.svg": banner_animated(tagline="마인크래프트 유저를 위한 커뮤니티 플랫폼", url="minegram.store"),
     "minegram-logo.svg": logo(512),
     "minegram-avatar.svg": logo(512, bg="tile"),
     "banner-org.svg": banner(1280, 400, tagline="마인크래프트 유저를 위한 커뮤니티 플랫폼"),
