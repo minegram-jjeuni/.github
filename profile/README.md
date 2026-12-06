@@ -72,7 +72,7 @@ flowchart LR
     <th width="50%" align="center"><a href="https://github.com/jeun66">jeun66</a></th>
   </tr>
   <tr>
-    <td align="center"><img src="./team/galgalrobot-v2.jpg" width="100%" alt="권준희" /></td>
+    <td align="center"><img src="./team/galgalrobot-v3.jpg" width="100%" alt="권준희" /></td>
     <td align="center"><img src="https://github.com/jeun66.png?size=480" width="100%" alt="jeun66" /></td>
   </tr>
   <tr>
