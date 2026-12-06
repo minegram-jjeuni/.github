@@ -69,7 +69,7 @@ flowchart LR
 <table>
   <tr>
     <td align="center" width="160">
-      <a href="https://github.com/galgalrobot"><img src="https://github.com/galgalrobot.png" width="96" /><br /><b>galgalrobot</b></a>
+      <a href="https://github.com/galgalrobot"><img src="./team/galgalrobot.jpg" width="96" /><br /><b>galgalrobot</b></a>
     </td>
     <td align="center" width="160">
       <a href="https://github.com/jeun66"><img src="https://github.com/jeun66.png" width="96" /><br /><b>jeun66</b></a>
