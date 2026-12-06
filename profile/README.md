@@ -1,0 +1,85 @@
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/minegram-jjeuni/.github/main/brand/banner-org.png" alt="Minegram" width="100%" />
+
+<br />
+
+**마인크래프트 유저가 모여 글을 쓰고, 캐릭터를 꾸미고, 친구와 대화하는 커뮤니티 플랫폼**
+
+<br />
+
+<img src="https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=white" />
+<img src="https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript&logoColor=white" />
+<img src="https://img.shields.io/badge/Vite-6-646CFF?style=flat-square&logo=vite&logoColor=white" />
+<img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" />
+<br />
+<img src="https://img.shields.io/badge/Java-17-ED8B00?style=flat-square&logo=openjdk&logoColor=white" />
+<img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white" />
+<img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" />
+<img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" />
+<img src="https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white" />
+
+</div>
+
+---
+
+## ⛏️ What we build
+
+| | 기능 | 설명 |
+| :---: | --- | --- |
+| 📜 | **커뮤니티 게시판** | 자유·서버 홍보 등 게시판, 댓글·좋아요·북마크 |
+| 🧑‍🎨 | **캐릭터 꾸미기** | 외형·색상 커스터마이즈, 스킨 업로드, 2D·3D 미리보기 |
+| 🏠 | **마이홈** | 다이어리·방명록·사진첩, 미니룸 |
+| 💬 | **DM** | WebSocket 기반 실시간 1:1 대화 |
+| 🧭 | **INFO · 가이드** | 게임 정보 Wiki와 뉴비 가이드 |
+| 🧪 | **마인크래프트 MBTI** | 5문항 진단과 결과 공유 |
+
+## 🧱 Repositories
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/minegram-jjeuni/frontend"><img src="https://raw.githubusercontent.com/minegram-jjeuni/.github/main/brand/banner-frontend.png" alt="frontend" /></a>
+      <h3><a href="https://github.com/minegram-jjeuni/frontend">frontend</a></h3>
+      React · TypeScript · Vite · Tailwind CSS<br />
+      화면, 상태 관리, API 연동, 3D 캐릭터 뷰어
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/minegram-jjeuni/api-server"><img src="https://raw.githubusercontent.com/minegram-jjeuni/.github/main/brand/banner-backend.png" alt="api-server" /></a>
+      <h3><a href="https://github.com/minegram-jjeuni/api-server">api-server</a></h3>
+      Java 17 · Spring Boot · Gradle 멀티모듈 · 헥사고날<br />
+      main-app(모듈러 모놀리스) + messaging-app(DM)
+    </td>
+  </tr>
+</table>
+
+## 🗺️ Architecture
+
+```mermaid
+flowchart LR
+    U([🎮 Player]) --> CF[CloudFront + S3<br/>frontend]
+    CF -->|REST| MAIN[main-app<br/>Spring Boot]
+    CF -->|REST · WebSocket| MSG[messaging-app<br/>DM]
+    MAIN --> DB[(PostgreSQL)]
+    MSG --> DB
+```
+
+## 👷 Team
+
+<table>
+  <tr>
+    <td align="center" width="160">
+      <a href="https://github.com/galgalrobot"><img src="https://github.com/galgalrobot.png" width="96" /><br /><b>galgalrobot</b></a>
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/jeun66"><img src="https://github.com/jeun66.png" width="96" /><br /><b>jeun66</b></a>
+    </td>
+  </tr>
+</table>
+
+<div align="center">
+<br />
+<img src="https://raw.githubusercontent.com/minegram-jjeuni/.github/main/brand/minegram-logo.png" width="72" alt="" />
+<br />
+<sub>Minegram은 Mojang·Microsoft와 무관한 팬 커뮤니티 프로젝트입니다.</sub>
+</div>
