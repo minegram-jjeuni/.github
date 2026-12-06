@@ -76,11 +76,11 @@ flowchart LR
     <td align="center"><img src="https://github.com/jeun66.png?size=480" width="100%" alt="jeun66" /></td>
   </tr>
   <tr>
-    <td align="center"><b>Backend · Infra</b></td>
+    <td align="center"><b>Full-stack · Infra</b></td>
     <td align="center"><b>Full-stack</b></td>
   </tr>
   <tr>
-    <td align="center">프로젝트 초기 구성, 소셜 로그인·게스트 승계·JWT, DM 메시지·알림, 스킨 제작, MBTI 카카오톡 공유, S3·CloudFront 배포 CI 구현</td>
+    <td align="center">프로젝트 초기 구성, 로그인·메인·마이홈·정보게시판·스킨 제작 화면, 다크 테마, 소셜 로그인·게스트 승계·JWT, DM 메시지·알림, MBTI 카카오톡 공유, S3·CloudFront 배포 CI 구현</td>
     <td align="center">관리자 페이지(프론트·백엔드), Wiki 크롤링·편집, 게시판 개선, 운영 Docker·S3 저장·ECR 이미지 배포 구현</td>
   </tr>
 </table>
