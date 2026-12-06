@@ -13,7 +13,7 @@
 <img src="https://img.shields.io/badge/Vite-6-646CFF?style=flat-square&logo=vite&logoColor=white" />
 <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" />
 <br />
-<img src="https://img.shields.io/badge/Java-17-ED8B00?style=flat-square&logo=openjdk&logoColor=white" />
+<img src="https://img.shields.io/badge/Java-21-ED8B00?style=flat-square&logo=openjdk&logoColor=white" />
 <img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white" />
 <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" />
 <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" />
@@ -47,7 +47,7 @@
     <td width="50%" valign="top">
       <a href="https://github.com/minegram-jjeuni/api-server"><img src="https://raw.githubusercontent.com/minegram-jjeuni/.github/main/brand/banner-backend.png" alt="api-server" /></a>
       <h3><a href="https://github.com/minegram-jjeuni/api-server">api-server</a></h3>
-      Java 17 · Spring Boot · Gradle 멀티모듈 · 헥사고날<br />
+      Java 21 · Spring Boot · Gradle 멀티모듈 · 헥사고날<br />
       main-app(모듈러 모놀리스) + messaging-app(DM)
     </td>
   </tr>

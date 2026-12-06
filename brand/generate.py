@@ -277,7 +277,7 @@ files = {
     "minegram-avatar.svg": logo(512, bg="tile"),
     "banner-org.svg": banner(1280, 400, tagline="마인크래프트 유저를 위한 커뮤니티 플랫폼"),
     "banner-frontend.svg": banner(1280, 400, subtitle="FRONTEND", tagline="React · TypeScript · Vite"),
-    "banner-backend.svg": banner(1280, 400, subtitle="API SERVER", tagline="Java 17 · Spring Boot · Hexagonal"),
+    "banner-backend.svg": banner(1280, 400, subtitle="API SERVER", tagline="Java 21 · Spring Boot · Hexagonal"),
     "social-frontend.svg": banner(1280, 640, subtitle="FRONTEND", tagline="마인크래프트 유저를 위한 커뮤니티", social=True),
     "social-backend.svg": banner(1280, 640, subtitle="API SERVER", tagline="마인크래프트 유저를 위한 커뮤니티", social=True),
 }
